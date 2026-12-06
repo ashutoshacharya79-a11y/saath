@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-theme="warm">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5" />
+  <meta name="theme-color" content="#1a1210" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Saath · games for two</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9D%A4%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="glow glow-a"></div>
+  <div class="glow glow-b"></div>
+
+  <div id="conn-banner" class="conn-banner is-hidden">Reconnecting…</div>
+
+  <main id="app">
+    <!-- ENTRY -->
+    <section id="screen-home" class="screen">
+      <div class="home-wrap">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">❦</div>
+          <h1 class="brand-name">Saath</h1>
+          <p class="brand-line">Two phones. One room.<br />Seven little games for the two of you.</p>
+        </div>
+
+        <div class="card identity">
+          <label class="field-label" for="my-name">What should they call you?</label>
+          <input id="my-name" class="text-input" type="text" maxlength="18" placeholder="Your name" autocomplete="nickname" enterkeyhint="done" />
+          <div class="pick-label">Pick a face</div>
+          <div class="chips" id="avatar-chips"></div>
+          <div class="pick-label">Your colour</div>
+          <div class="swatches" id="accent-swatches"></div>
+        </div>
+
+        <div class="enter-row">
+          <button id="btn-start" class="btn btn-primary btn-big" data-act="start-room">
+            <span>Start a room</span><span aria-hidden="true">→</span>
+          </button>
+          <div class="or"><span>or join theirs</span></div>
+          <div class="join-row">
+            <input id="input-code" class="code-input" type="text" inputmode="latin" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="4" placeholder="CODE" aria-label="Room code" />
+            <button class="btn btn-ghost" data-act="join-room">Enter</button>
+          </div>
+        </div>
+        <p id="home-error" class="home-error" role="status"></p>
+        <p class="tiny-note">No accounts. No strangers. Rooms fade away after a while.</p>
+      </div>
+    </section>
+
+    <!-- LOBBY -->
+    <section id="screen-lobby" class="screen is-hidden">
+      <div id="lobby-body" class="lobby"></div>
+    </section>
+
+    <!-- GAME -->
+    <section id="screen-game" class="screen is-hidden">
+      <div class="game-shell">
+        <div class="game-top">
+          <button class="icon-btn" data-act="leave-game" aria-label="Back to lobby">←</button>
+          <div class="game-heading">
+            <div id="game-title" class="game-title">Game</div>
+            <div id="game-sub" class="game-sub"></div>
+          </div>
+          <div id="game-score" class="game-score"></div>
+        </div>
+        <div id="wait-overlay" class="wait-overlay is-hidden">
+          <div class="wait-card">
+            <div class="wait-dots"><i></i><i></i><i></i></div>
+            <p>Waiting for them to come back…</p>
+          </div>
+        </div>
+        <div id="game-body" class="game-body"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <div id="fx" class="fx-layer" aria-hidden="true"></div>
+  <div id="modal" class="modal is-hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" id="modal-card"></div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/ludo-board.js"></script>
+  <script src="/js/games.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
