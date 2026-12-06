@@ -986,6 +986,6 @@ input, textarea, select {
 }
 
 @media (max-width: 359px) {
-  .game-tile { min-height: 96px; padding: 10px; }
+  .game-tile { min-height: 96px; padding: 12px; }
   .brand-name { font-size: 44px; }
 }
