@@ -206,11 +206,11 @@ var chameleonScenes = [
   {
     id: 'living',
     name: 'The Living Room',
-    emoji: '‍️',
+    emoji: '\u{1F6CB}\u{FE0F}',
     tint: '#3b2a22',
     spots: [
       { id: 'plant', emoji: '🪴', label: 'the money plant', x: 13, y: 66, s: 46 },
-      { id: 'couch', emoji: '‍️', label: 'the sofa', x: 38, y: 72, s: 54 },
+      { id: 'couch', emoji: '🛋️', label: 'the sofa', x: 38, y: 72, s: 54 },
       { id: 'tv', emoji: '📺', label: 'the TV', x: 72, y: 28, s: 48 },
       { id: 'lamp', emoji: '💡', label: 'the floor lamp', x: 88, y: 60, s: 40 },
       { id: 'teddy', emoji: '🧸', label: 'the teddy', x: 22, y: 44, s: 36 },
