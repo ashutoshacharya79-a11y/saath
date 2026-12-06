@@ -1,0 +1,9 @@
+node_modules
+npm-debug.log
+dev-server.log
+.git
+.gitignore
+Dockerfile
+.dockerignore
+fly.toml
+README.md
