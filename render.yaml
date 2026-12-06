@@ -2,10 +2,10 @@ services:
   - type: web
     name: saath
     runtime: node
-    # starter = always on, so in-memory rooms survive between games.
-    # Switch to "free" to try it for nothing: Render suspends free services
-    # after ~15 min idle, which wipes open rooms.
-    plan: starter
+    # free = no card needed, but Render suspends the service after ~15 min idle,
+    # which wipes open rooms (the link still works; the first tap cold-starts it).
+    # Change to "starter" for an always-on instance (~$7/month) so rooms survive.
+    plan: free
     region: singapore
     numInstances: 1
     buildCommand: npm ci --omit=dev
